@@ -1,0 +1,239 @@
+:root{
+  --deep-blue: #065ea5;   /* dark blue */
+  --mid-blue:  #2a5aa8;   /* optional mid tone */
+}
+
+@font-face {
+  font-family: "QuicksandVariable";
+  src: url("./assets/fonts/Quicksand-VariableFont_wght.ttf");
+}
+
+@font-face {
+  font-family: "PacificoLocal";
+  src: url("./assets/fonts/Pacifico-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#front-page,
+#game-page {
+  min-height: 100vh;
+}
+
+#front-page {
+  color: #5aa9e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "QuicksandVariable", sans-serif;
+  background: linear-gradient(to bottom, #d8ecf8, white);
+  text-align: center;
+  padding: 40px;
+}
+
+#game-title {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+#instructions {
+  /* max-width: 700px; */
+  text-align: left;
+  margin: 0 auto;
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+#lang-btn {
+  display: right;
+  font-size: 14px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+
+#game-page {
+  display: block;
+} 
+
+
+body {
+  margin: 0;
+  background: white;
+  color: black;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+/* ===== 歌手区 ===== */
+#singer-row {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 20px;
+  width: 100vw;
+  height: 45vh;
+  margin: 0;
+  margin-left: calc(50% - 50vw); /* makes it span full viewport even inside padded parents */
+  box-sizing: border-box;
+  background: linear-gradient(
+    to bottom,
+    #d8ecf8 0%,
+    #b8dff5 80px,
+    #9cc9e6 200px,
+    var(--deep-blue) 200px,
+    white 100%
+  );
+  padding-bottom: 20px;
+}
+
+.singer {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  object-fit: cover;
+  position: relative;
+  overflow: hidden;
+}
+
+.singer-name{
+  margin: 0;
+  font-size: 30px;
+  font-family: "PacificoLocal", cursive;
+  font-weight: normal;
+}
+
+.name-elsa { color: #59b7fa; }
+.name-anna { color: #7411ca; }
+.name-olaf { color: #f4f4f4; }
+.name-kristoff { color: #cfa831; }
+.name-sven { color: #5a2a2a; }
+
+/* ===== 三种状态 ===== */
+
+/* normal：默认 */
+.singer.normal {
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+}
+
+/* dim：虚化、弱化（你视频里的“其他人”） */
+.singer.dim {
+  opacity: 0.9;
+  filter: blur(4px);
+}
+
+/* active：当前唱歌的人 */
+.singer.active {
+  opacity: 1;
+  filter: none;
+  box-shadow: 
+  0 10px 25px rgba(0,0,0,0.25),
+  0 0 25px rgba(120,200,255,0.6);
+
+}
+
+/* ===== 歌词框 ===== */
+#lyric-box {
+  padding-top: 60px;
+  background: white;
+}
+
+#lyric-text {
+  font-family: "QuicksandVariable", sans-serif;
+  white-space: pre-line;
+  font-weight: 500;
+  font-size: 48px;
+  opacity: 0.9;
+}
+
+#lyric-bar{
+  width: 100vw;
+  margin: 0;
+  margin-left: calc(50% - 50vw); /* makes it span full viewport even inside padded parents */
+  padding: 16px 0;
+  border-top: 2px solid rgba(255,255,255,0.18);
+  box-sizing: border-box;
+}
+
+ #fade-band{
+  display: flex;
+  justify-content: space-evenly;
+  width: 100vw;
+  height: 200px; /* controls how tall the fade is */
+  margin: 0;
+  margin-left: calc(50% - 50vw); /* makes it span full viewport even inside padded parents */
+  border-top: 2px solid rgba(255,255,255,0.18);
+  box-sizing: border-box;
+
+} 
+
+#instruct-text {
+  font-size: 28px;
+  opacity: 0.9;
+}
+
+#lang-region{
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+#overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+
+  color:rgb(12, 12, 12);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;     
+
+}
+
+#overlay-box {
+
+  background: #d5d5d4;
+  border-radius: 20px;
+
+  border: 2px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+    0 0 25px rgba(130, 131, 132, 0.5),
+    0 20px 40px rgba(170, 168, 168, 0.5);
+
+  width: 20%;
+  height: 20%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+
+
+  padding: 20px 60px;
+
+  transform: scale(1);
+}
+
+#overlay-message {
+  color: #310202;
+}
+
+#button-region{
+  display: flex;
+  padding-bottom: 25px;
+  justify-content: space-evenly;
+
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marc Cui - Personal Webpage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            /* Flexbox layout for body */
+            flex-direction: column;
+            /* Column direction */
+            min-height: 100vh;
+            /* Full height */
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            /* Allow container to take remaining space */
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            background: #fff;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .contact-info a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: auto;
+            /* Push footer to bottom */
+        }
+        /* A softer, editorial portfolio layout */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: #f3f5f1; color: #17333a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
+        header { position: relative; overflow: hidden; isolation: isolate; text-align: left; color: #f5faf7; background: radial-gradient(circle at 80% 20%, #285965 0, transparent 38%), linear-gradient(135deg, #102b34, #173d42); padding: clamp(72px, 10vw, 130px) max(24px, calc((100vw - 1100px) / 2)); }
+        header::before { content: "PORTFOLIO / SOFTWARE ENGINEER"; display: block; color: #9dd9ca; font-size: .72rem; font-weight: 700; letter-spacing: .19em; margin-bottom: 24px; }
+        header::after { content: ""; position: absolute; z-index: -1; width: 320px; height: 320px; right: 8%; top: 50%; transform: translateY(-50%); border: 1px solid rgba(181, 226, 213, .22); border-radius: 50%; box-shadow: 0 0 0 42px rgba(181, 226, 213, .035), 0 0 0 84px rgba(181, 226, 213, .025); }
+        header h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 400; line-height: 1; letter-spacing: -.045em; }
+        header p { margin: 20px 0 0; color: #c0e2d8; font-size: 1rem; letter-spacing: .08em; }
+        .container { width: auto; max-width: 1100px; margin: 0 auto; padding: 70px 24px 24px; counter-reset: section; }
+        .section { margin: 0 0 68px; }
+        .section > h2 { display: flex; align-items: center; gap: 16px; margin: 0 0 25px; padding: 0; border: 0; color: #234b4d; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+        .section > h2::before { counter-increment: section; content: "0" counter(section) " /"; color: #3a8a79; font-size: .7rem; }
+        .section > h2::after { content: ""; height: 1px; flex: 1; background: #cbdad3; }
+        .section:first-child > p { max-width: 780px; margin: 0; font-family: Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.45; letter-spacing: -.02em; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        .section ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        ul li { margin: 0; padding: 24px; background: #fff; border: 1px solid #dce8e2; border-radius: 14px; box-shadow: 0 8px 24px rgba(18, 56, 49, .04); }
+        li strong { display: inline-block; color: #183d40; font-size: 1.1rem; letter-spacing: -.01em; }
+        li p { margin: 12px 0 0; color: #50666a; font-size: .96rem; }
+        .section:nth-child(2) li { transition: transform .2s ease, box-shadow .2s ease; }
+        .section:nth-child(2) li:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(18, 56, 49, .12); }
+        .section:nth-child(2) li:first-child { background: linear-gradient(145deg, #174549, #21645e); border-color: transparent; color: #e3f5ed; }
+        .section:nth-child(2) li:first-child strong, .section:nth-child(2) li:first-child p { color: #f1faf5; }
+        a { color: #176d60; text-underline-offset: 4px; }
+        .section:nth-child(2) li:first-child a { display: inline-block; margin-top: 20px; padding: 8px 14px; color: #103d36; background: #b9e4d2; border-radius: 99px; font-weight: 700; text-decoration: none; }
+        a:focus-visible { outline: 3px solid #e8ac53; outline-offset: 4px; }
+        .section:last-child { padding: 32px; border-radius: 18px; background: #e0ede6; }
+        .section:last-child p { margin-bottom: 0; }
+        footer { margin-top: auto; padding: 26px 24px; background: #102b34; color: #b5d1c9; font-size: .8rem; }
+        @media (max-width: 680px) { header::after { right: -190px; opacity: .6; } .container { padding-top: 48px; } .section { margin-bottom: 48px; } .section ul { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .section:nth-child(2) li { transition: none; } }
+        /* Quick navigation and project details */
+        header nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+        header nav a { display: inline-flex; align-items: center; padding: 9px 16px; border: 1px solid rgba(192, 226, 216, .45); border-radius: 999px; color: #e8f5ef; font-size: .85rem; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+        header nav a:first-child { background: #b9e4d2; border-color: #b9e4d2; color: #103d36; }
+        header nav a:hover { background: #e4f4ec; border-color: #e4f4ec; color: #103d36; }
+        .section > h2 { scroll-margin-top: 24px; }
+        .section:nth-child(2) ul { counter-reset: project; }
+        .section:nth-child(2) li::before { counter-increment: project; content: "0" counter(project) " / PROJECT"; display: block; margin-bottom: 18px; color: #608d80; font-size: .65rem; font-weight: 700; letter-spacing: .13em; }
+        .section:nth-child(2) li:first-child::before { color: #b9e4d2; }
+        @media (prefers-reduced-motion: reduce) { header nav a { transition: none; } }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Marc Cui</h1>
+        <p>Backend Software Engineer</p>
+        <nav aria-label="Page sections"><a href="#portfolio">View projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+
+    </header>
+    <div class="container">
+        <div class="section">
+            <h2>Biography</h2>
+            <p>Hello! I'm Marc Cui, a backend software engineer at Youyan, a game company.</p>
+        </div>
+        <div class="section">
+            <h2 id="portfolio">Portfolio</h2>
+            <ul>
+                <li>
+                    <strong>Some Things Never Change</strong>
+                    <p>A lyric guessing game inspired by Frozen 2. Choose the correct singer for each line before time
+                        runs out.</p>
+                    <a href="Some%20things%20never%20change/index.html">Play the game</a>
+                </li>
+                <li><strong>Leopard-Code</strong>
+                    <p>A student code editor and automated grading platform for CS courses, supporting Java, Processing,
+                        C/C++, and Python. I worked on instructor and student grading interfaces and frontend component
+                        tests. React, Next.js, MUI, MongoDB, Git.</p>
+                </li>
+                <li><strong>Sudoku Solver</strong>
+                    <p>A Python solver for standard, overlapping, and killer Sudoku using depth-first search and
+                        constraint techniques including AC-3, forward checking, and value ordering.</p>
+                </li>
+                <li><strong>IMDb Review System</strong>
+                    <p>A multithreaded film-review and survey system built by a three-person team, using Python and
+                        PostgreSQL to manage reviews, surveys, and user activity data.</p>
+                </li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Education</h2>
+            <ul>
+                <li>Lafayette College — B.S. in Computer Science, 2019–2023</li>
+                <li>University of Utah — Computer Science master's coursework, 2023–2025</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2 id="experience">Experience</h2>
+            <ul>
+                <li><strong>CITIC Prudential — Frontend Development Intern</strong> (May–Aug 2024)<p>Built Vue.js
+                        customer-service interfaces and an authentication system, and collaborated with backend
+                        developers on date-based APIs and range queries.</p>
+                </li>
+                <li><strong>China Academy of Information and Communications Technology — AI Research Intern</strong>
+                    (Jul–Sep 2025)<p>Deployed and benchmarked large language models locally, developed automated
+                        benchmarking tools, and compared performance across devices and inference frameworks.</p>
+                </li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Skills</h2>
+            <ul>
+                <li>Languages: C++, Python, Java, JavaScript</li>
+                <li>Frontend: React, Vue</li>
+                <li>Databases: MySQL, PostgreSQL, MongoDB</li>
+                <li>Tools and environment: Git, Linux</li>
+                <li>Languages: English (IELTS 7, TOEFL 106); German (beginner)</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2 id="contact">Contact Information</h2>
+            <p>Email: <a href="mailto:1294719337@qq.com">1294719337@qq.com</a></p>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Marc Cui. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

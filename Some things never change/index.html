@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lyric Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="front-page">
+    <div id="lang-region">
+      <button id="lang-btn">中/Eng</button>
+    </div>
+    <h1 id="game-title">"Some things never change"</h1>
+    <h1 class="lang-en"> Player guessing game </h1>
+    <h1 class="lang-cn hidden"> 猜歌手游戏 </h1>
+    <div id="instructions">
+      <p class="lang-en">Choose the correct singer for each line. Don't get it wrong or miss the timing!</p>
+      <p class="lang-en">Duet & chorus parts given to you for free!</p>
+      <p class="lang-cn hidden">及时选择每句歌词对应的歌手，让歌曲继续下去！</p>
+      <p class="lang-cn hidden">多人合唱部分无需选择！</p>
+    </div>
+      <p class="lang-en">Press Start to begin.</p>
+      <p class="lang-cn hidden">点击按钮开始游戏</p>
+    <button id="start-btn">Start</button>
+  </div>
+
+  <div id="game-page">
+    <div id="audio-controls">
+      <audio id="audio" src="./assets/audio/Some Things Never Change From Frozen 2 Soundtrack Version.-Kristen Bell, Idina Menzel, Josh Gad, Jonathan Groff.mp3"></audio>
+      <!-- <button id="play-btn">Play</button> -->
+    </div>
+    <!-- 歌手头像区域 -->
+    <div id="singer-row">
+    <div class="singer-slot">
+      <img class="singer" data-id="0" src="./assets/avatars/Elsa.webp">
+      <p class="singer-name name-elsa">Elsa</p>
+    </div>
+
+    <div class="singer-slot">
+      <img class="singer" data-id="1" src="./assets/avatars/Anna.webp">
+      <p class="singer-name name-anna">Anna</p>
+    </div>
+
+    <div class="singer-slot">
+      <img class="singer" data-id="2" src="./assets/avatars/Olaf.jpeg">
+      <p class="singer-name name-olaf">Olaf</p>
+    </div>
+
+    <div class="singer-slot">
+      <img class="singer" data-id="3" src="./assets/avatars/Christoff.jpg">
+      <p class="singer-name name-kristoff">Kristoff</p>
+    </div>
+
+    <div class="singer-slot">
+      <img class="singer" data-id="4" src="./assets/avatars/Sven.jpeg">
+      <p class="singer-name name-sven">Sven</p>
+    </div>
+  </div>
+
+    <!-- 歌词框 -->
+    <div id="lyric-box">
+      <p id="lyric-text"></p>
+    </div>
+  </div>
+
+   <!-- POPUP OVERLAY -->
+  <div id="overlay">
+    <div id="overlay-box">
+      <h2 id="overlay-message">Game Over!</h2>
+      <div id="button-region">
+        <button id="res-btn">Try Again</button>
+        <button id="back-btn">Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  
+</body>
+</html>
